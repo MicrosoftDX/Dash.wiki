@@ -1,41 +1,22 @@
-Each released version of Dash is published to a download site which may be used to deploy Dash without having to clone the repository and build the software.
+Each released version of Dash is published to a download site which may be used to deploy Dash without having to clone the repository and build the software. 
 
-The location of each version of the software follows the following pattern:
+The structure and layout of the download site is described here: [Download Site Package Description](Download Site Package Description). 
 
-```
-    https://www.dash-update.net/DashServer/[version]/{pacagename}/{filename}
+To successfully deploy a new instance of Dash two files are required; an Azure Cloud Service Package file and its associated configuration file. You will also need to determine if you want to support an HTTPS endpoint on your deployment (this has implications for both the files that you require as well as the process to deploy).
 
-or
+The URLs required to obtain the necessary deployment files are:
 
-    https://www.dash-update.net/DashServer/latest/{pacagename}/{filename}
-```
+**HTTP Only**
 
-The files available for each are described in a JSON manifest file. The manifest file for each version is available at the following location:
+	https://www.dash-update.net/DashServer/latest/http/DashServer.Azure.cspkg
+	https://www.dash-update.net/DashServer/latest/http/ServiceConfiguration.Publish.cscfg
 
-```
-    https://www.dash-update.net/DashServer/[version]/
+**HTTP & HTTPS**
 
-or
+	https://www.dash-update.net/DashServer/latest/https/DashServer.Azure.Https.cspkg
+	https://www.dash-update.net/DashServer/latest/https/ServiceConfiguration.PublishHttps.cscfg
 
-    https://www.dash-update.net/DashServer/latest/
-```
 
-The manifest file uses the following structure:
-```console
-{
-    "Version":"version",
-    "Description":"html-rederable release description",
-    "Severity":"severity",
-    "AvailablePackages": [ 
-        { 
-            "PackageName":"package", 
-            "Description":"package description",
-            "Files": ["DashServer.Azure.cspkg","ServiceConfiguration.Publish.cscfg"],
-            "FileInformations":[
-                { "Name":"DashServer.Azure.cspkg", "SasUri":"sas-uri-to-file" }
-            ]
-        }
-    ]
-}
-```
+
+	
 
