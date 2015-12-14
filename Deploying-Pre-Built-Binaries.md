@@ -17,6 +17,6 @@ The URLs required to obtain the necessary deployment files are:
 	https://www.dash-update.net/DashServer/latest/https/ServiceConfiguration.PublishHttps.cscfg
 
 
-
+![](./portal-deploy-binary-step-1.png)
 	
 
