@@ -50,7 +50,7 @@ You may create a new service for Dash and deploy the packages to it via the **Az
 11. Click the OK button to return to the previous blade.
 12. (The next 2 steps are only required if deploying HTTPS endpoint) To use HTTPS to verify the server and encrypt data a valid certificate must be deployed with the Dash service. Click the 'Add Certificates' link and attach the certificate (in .pfx format), specifying the correct password for the certificate. Click OK.
 13. As described earlier a HTTPS certificate may only be issued for a custom domain name. Use the tooling provided by your domain administrator to create a 'CNAME' entry pointing your custom domain name to 'dash-service-name.cloudapp.net' (where dash-service-name is the name specified in step 4 above).
-12. Click the 'Create' button to create the Dash service, provision the initial set of virtual machines and deploy the software to them.
+14. Click the 'Create' button to create the Dash service, provision the initial set of virtual machines and deploy the software to them.
 
 ### Initial Configuration
 	
