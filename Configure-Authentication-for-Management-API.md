@@ -40,4 +40,6 @@ You must now configure your Dash deployment so that it will make the correct aut
 | ClientId 		  | The **Client ID** attribute from the AAD Application Configure page |
 | AppKey 		  | The **Key** value from the AAD Application Configure page |
 
+### Signing In to the Portal ###
 
+Once the configuration has been correctly setup, end users may use the Management Portal application (http://*my-dash-service*.cloudapp.net:8080/) to manage Dash. Users may explicitly login and logout of the application using controls in the top-right of the page. Note that only users with valid logins to the configured AAD *tenant* will be able to sign-in. Additionally, only users with co-administrator permissions to the Azure subscription hosting the Dash service may view or update the Dash configuration or software version.  
