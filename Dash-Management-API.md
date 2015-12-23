@@ -8,7 +8,7 @@ The Management API is secured by *Bearer* tokens issued by *Azure Active Directo
 
 Every request to the Management API MUST include the `Authorization` header in the format; `Authorization: Bearer eyZT....`. 
 
-The Management API itself requires delegated access to the *Azure Service Management API*. It is possible that Directory administrators may apply a policy that requires additional verification (eg. Two Factory Authentication) to be able to use this resource. This policy may only be evaluated at the time the Management API requests a delegation token to Azure and so it is possible that although the caller may have supplied a valid access token for a request, a `401 - Unauthorized` response may be received. If this occurs, check for a `WWW-Authorization` response header in the following format:
+The Management API itself requires delegated access to the *Azure Service Management API*. It is possible that Directory administrators may apply a policy that requires additional verification (eg. Two Factor Authentication) to be able to use this resource. This policy may only be evaluated at the time the Management API requests a delegation token to Azure and so it is possible that although the caller may have supplied a valid access token for a request, a `401 - Unauthorized` response may be received. If this occurs, check for a `WWW-Authorization` response header in the following format:
 
 	WWW-Authorization: Bearer interaction_required={required resource} 
     
@@ -24,51 +24,51 @@ The Configuration API supports the following operations:
 
 | Path					| Method	| Description	|
 | --------------------- | --------- | ------------- |
-| `/api/configuration` 	| GET		| Fetch the current configuration from the service. Returns `200 - OK` with a configuration payload (JSON) described below. |
-| `/api/configuration`	| PUT		| Update the configuration for the service. The body of the request is a JSON encoded representation of the new configuration (described below). Returns `201 - Accepted` with a JSON encoded body describing the new configuration. Note: If new Azure Storage Accounts are created by this operation, the returned configuration will include the storage keys for the new accounts. |
+| `/api/configuration` 	| GET		| Fetch the current configuration from the service. Returns `200 - OK` with a `Configuration` payload (JSON) described below. |
+| `/api/configuration`	| PUT		| Update the configuration for the service. The body of the request is a JSON encoded representation of the new `Configuration` (described below). Returns `201 - Accepted` with a JSON encoded body describing the new configuration. Note: If new Azure Storage Accounts are created by this operation, the returned configuration will include the storage keys for the new accounts. |
 | `/api/configuration/validate?storageAccountName=name[&storageAccountKey=key]` | GET	| Validate the supplied Azure Storage account information. If only the `storageAccountName` query parameter is supplied, then name is checked to be a valid account name and available for creation. If the `storageAccountKey` query parameter is supplied, then `name` is verified to represent an existing Azure Storage account name and `key` is checked to be either the primary or secondary key for that account. Returns `200 - OK` with a StorageValidation payload as described below. |
 
 **Data Structures**
 
 The `Configuration` payload is of the following JSON format:
 
-````JSON
+```js
 
-	{
-		OperationId: string,
-		AccountSettings: {
+{
+	OperationId: string,
+	AccountSettings: {
+		AccountName: string,
+		AccountKey: string,
+		SecondaryAccountKey: string,
+	        StorageConnectionStringMaster: storage_connection_string,
+		Microsoft.WindowsAzure.Plugins.Diagnostics.ConnectionString: storage_connection_string 
+	},
+	GeneralSettings: {
+		Tenant: string,
+		ClientId: guid,
+		AppKey: string,
+		LogNormalOperations: boolean,
+		ReplicationPathPattern: regex_string,
+		ReplicationMetadataName: string,
+		ReplicationMetadataValue: string,
+		WorkerQueueName: string
+	},
+	ScaleAccounts: {
+		MaxAccounts: integer,
+		Accounts:[{
 			AccountName: string,
-			AccountKey: string,
-			SecondaryAccountKey: string,
-			StorageConnectionStringMaster: storage_connection_string,
-			Microsoft.WindowsAzure.Plugins.Diagnostics.ConnectionString: storage_connection_string 
-		},
-		GeneralSettings: {
-			Tenant: string,
-			ClientId: guid,
-			AppKey: string,
-			LogNormalOperations: boolean,
-			ReplicationPathPattern: regex_string,
-			ReplicationMetadataName: string,
-			ReplicationMetadataValue: string,
-			WorkerQueueName: string
-		},
-		ScaleAccounts: {
-			MaxAccounts: integer,
-			Accounts:[{
-				AccountName: string,
-				AccountKey: string
-			}]
-		}
+			AccountKey: string
+		}]
 	}
+}
 
-````
+```
 
 where:
 
 | Attribute Name	| Description	|
 | ----------------- | ------------- |
-| OperationId		| The identifier for any ongoing operation. If this value is valid for a `GET` operation, then an update operation is already in progress. In response to a `PUT` operation this value is the identifier for the update operation initiated by this request. This value may be specified in calls to the `/api/operations/index/OperationId` API. |
+| `OperationId`		| The identifier for any ongoing operation. If the response for a `GET` operation includes this attribute, then an update operation is already in progress. In response to a `PUT` operation this value is the identifier for the update operation initiated by this request. This value may be specified in calls to the `/api/operations/index/OperationId` API. |
 | AccountName		| The name of the account used to sign every storage request as per the standard Azure Storage protocol ([Authentication for the Azure Storage Services](https://msdn.microsoft.com/en-us/library/azure/dd179428.aspx#Anchor_1)). For a standard Azure Storage account this name is also the DNS prefix. Eg. *mystorageaccount* is *mystorageaccount*.blob.core.windows.net. For Dash, there is no correlation between the DNS name and the account name. |
 | AccountKey & SecondaryAccountKey		| This is the key that will be used to construct the signature authenticating every storage request as per the standard Azure Storage protocol. Two keys are available in the same manner as a standard Storage Account so that you can 'roll over' keys without having application outages. This value should be a base64 encoded representation of at least 64 bytes of random data to be sufficiently diverse as to not be crackable. |
 | StorageConnectionStringMaster	| This is the connection string (in any acceptable Azure Storage format) used to identify and connect to the namespace storage account. |
