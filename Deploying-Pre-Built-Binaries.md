@@ -67,9 +67,9 @@ Now the Dash service is running in Azure, but it cannot function as a virtual ac
 
 Prior to being able to use the Management Portal, the correct authentication configuration must be estalished in both *Azure Active Directory* AND the Dash service. See [Configure Authentication for Management API](./Configure-Authentication-for-Management-API "Configure Authentication for Management API") for full details. Now that the service has already been deployed, you must use the *Azure Portal* to modify the authentication configuration for Dash, as described in the above article.
 
-When you are able to access the Management Portal (http(s)://mydashstorage.cloudapp.net), the minimum set of configured attributes to get the Dash service functioning as a valid storage endpoint are as follows:
+When you are able to access the Management Portal (http(s)://mydashstorage.cloudapp.net:8080/), the minimum set of configured attributes to get the Dash service functioning as a valid storage endpoint are as follows:
 
-| Configuration Attribute Name  | Configuration Value |
+| Configuration Name  			| Configuration Value |
 | ----------------------------- | ------------------- |
 | **Account Name**				| The name of the virtual account. This must be specified when signing requests as per the Azure Storage protocol |
 | **Primary Key**				| The storage key used to sign requests as per the Azure Storage protocol |
