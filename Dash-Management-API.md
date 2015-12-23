@@ -40,7 +40,7 @@ The `Configuration` payload is of the following JSON format:
 		AccountName: string,
 		AccountKey: string,
 		SecondaryAccountKey: string,
-	        StorageConnectionStringMaster: storage_connection_string,
+		StorageConnectionStringMaster: storage_connection_string,
 		Microsoft.WindowsAzure.Plugins.Diagnostics.ConnectionString: storage_connection_string 
 	},
 	GeneralSettings: {
@@ -69,42 +69,42 @@ where:
 | Attribute Name	| Description	|
 | ----------------- | ------------- |
 | `OperationId`		| The identifier for any ongoing operation. If the response for a `GET` operation includes this attribute, then an update operation is already in progress. In response to a `PUT` operation this value is the identifier for the update operation initiated by this request. This value may be specified in calls to the `/api/operations/index/OperationId` API. |
-| AccountName		| The name of the account used to sign every storage request as per the standard Azure Storage protocol ([Authentication for the Azure Storage Services](https://msdn.microsoft.com/en-us/library/azure/dd179428.aspx#Anchor_1)). For a standard Azure Storage account this name is also the DNS prefix. Eg. *mystorageaccount* is *mystorageaccount*.blob.core.windows.net. For Dash, there is no correlation between the DNS name and the account name. |
-| AccountKey & SecondaryAccountKey		| This is the key that will be used to construct the signature authenticating every storage request as per the standard Azure Storage protocol. Two keys are available in the same manner as a standard Storage Account so that you can 'roll over' keys without having application outages. This value should be a base64 encoded representation of at least 64 bytes of random data to be sufficiently diverse as to not be crackable. |
-| StorageConnectionStringMaster	| This is the connection string (in any acceptable Azure Storage format) used to identify and connect to the namespace storage account. |
-| Microsoft...Diagnostics.ConnectionString | This is the connection string specifying the Azure Storage account where diagnostic information (IIS Logs, Trace Logs, Performance Counters) will be copied to from each Dash instance. |
-| Tenant			| The AAD tenant used to authenticate to the Management API. |
-| ClientId			| The Client ID value of the AAD Application to authenticate to the Management API. |
-| AppKey			| The Key that matches an available key in the AAD Application to authenticate to the Management API. |
-| LogNormalOperations | If `true` every operation to Dash will be logged in the Trace Log. If `false` (default) only operations that have a non-successful result will be logged. |
-| ReplicationPathPattern | This is a regular expression that will be used to match against blob names to determine if the blob should be replicated. If blank no blob name matching will be evaluated. |
-| ReplicationMetadataName | Specifies the metadata name that if applied to a blob (with a value that matches the `ReplicationMetadataValue` attribute) will cause the blob to be replicated. |
-| ReplicationMetadataValue | If a blob contains a metadata attribute that matches the `ReplicationMetadataName` with a value that matches this attribute, the blob will be replicated for read scalability. |
-| WorkerQueueName	| Allows to override the default name of the Azure Storage Queue that holds all asynchronous operations for the Dash service. If omitted or blank, the default value is; **dashworkerqueue**. |
-| MaxAccounts		| The maximum number of Azure Storage accounts that can be included as data accounts. If there is no maximum limit, this value will be omitted or -1. |
-| Accounts			| An array of connection information representing the data accounts. If the number of elements in this array is less than the `MaxAccounts` attribute, additional accounts may be added. Existing accounts may not be removed from this array as it will lead to data loss. |
-| AccountName		| The name of the data account. Depending on the value of the `AccountKey` attribute, this account name must either already exist or be a valid name for creation. Call the `/api/configuration/validate` to determine the validity of this value PRIOR to calling the `PUT` operation. |
-| AccountKey		| The primary or secondary key to be used to connect to an existing data account. If this attribute is blank or missing the `PUT` operation will assume that a new account is to be created. Upon return, this attribute will be populated with the primary key of the newly created account. Call the `/api/configuration/validate` to determine the validity of this value PRIOR to calling the `PUT` operation. |
+| `AccountName`		| The name of the account used to sign every storage request as per the standard Azure Storage protocol ([Authentication for the Azure Storage Services](https://msdn.microsoft.com/en-us/library/azure/dd179428.aspx#Anchor_1)). For a standard Azure Storage account this name is also the DNS prefix. Eg. *mystorageaccount* is *mystorageaccount*.blob.core.windows.net. For Dash, there is no correlation between the DNS name and the account name. |
+| `AccountKey` & `SecondaryAccountKey`		| This is the key that will be used to construct the signature authenticating every storage request as per the standard Azure Storage protocol. Two keys are available in the same manner as a standard Storage Account so that you can 'roll over' keys without having application outages. This value should be a base64 encoded representation of at least 64 bytes of random data to be sufficiently diverse as to not be crackable. |
+| `StorageConnectionStringMaster`	| This is the connection string (in any acceptable Azure Storage format) used to identify and connect to the namespace storage account. |
+| `Microsoft...Diagnostics.ConnectionString` | This is the connection string specifying the Azure Storage account where diagnostic information (IIS Logs, Trace Logs, Performance Counters) will be copied to from each Dash instance. |
+| `Tenant`			| The AAD tenant used to authenticate to the Management API. |
+| `ClientId`			| The Client ID value of the AAD Application to authenticate to the Management API. |
+| `AppKey`			| The Key that matches an available key in the AAD Application to authenticate to the Management API. |
+| `LogNormalOperations` | If `true` every operation to Dash will be logged in the Trace Log. If `false` (default) only operations that have a non-successful result will be logged. |
+| `ReplicationPathPattern` | This is a regular expression that will be used to match against blob names to determine if the blob should be replicated. If blank no blob name matching will be evaluated. |
+| `ReplicationMetadataName` | Specifies the metadata name that if applied to a blob (with a value that matches the `ReplicationMetadataValue` attribute) will cause the blob to be replicated. |
+| `ReplicationMetadataValue` | If a blob contains a metadata attribute that matches the `ReplicationMetadataName` with a value that matches this attribute, the blob will be replicated for read scalability. |
+| `WorkerQueueName`	| Allows to override the default name of the Azure Storage Queue that holds all asynchronous operations for the Dash service. If omitted or blank, the default value is; **dashworkerqueue**. |
+| `MaxAccounts`		| The maximum number of Azure Storage accounts that can be included as data accounts. If there is no maximum limit, this value will be omitted or -1. |
+| `Accounts`			| An array of connection information representing the data accounts. If the number of elements in this array is less than the `MaxAccounts` attribute, additional accounts may be added. Existing accounts may not be removed from this array as it will lead to data loss. |
+| `AccountName`		| The name of the data account. Depending on the value of the `AccountKey` attribute, this account name must either already exist or be a valid name for creation. Call the `/api/configuration/validate` to determine the validity of this value PRIOR to calling the `PUT` operation. |
+| `AccountKey`		| The primary or secondary key to be used to connect to an existing data account. If this attribute is blank or missing the `PUT` operation will assume that a new account is to be created. Upon return, this attribute will be populated with the primary key of the newly created account. Call the `/api/configuration/validate` to determine the validity of this value PRIOR to calling the `PUT` operation. |
  
 The `StorageValidation` payload is of the following JSON format:
 
-````JSON
+```js
 
-	{
-		NewStorageNameValid: boolean,
-		ExistingStorageNameValid: boolean,
-		StorageKeyValid: boolean
-	}
+{
+	NewStorageNameValid: boolean,
+	ExistingStorageNameValid: boolean,
+	StorageKeyValid: boolean
+}
 
-````
+```
 
 where:
 
 | Attribute Name	| Description	|
 | ----------------- | ------------- |
-| NewStorageNameValid		| Indicates if `name` is a valid value for a new Azure Storage account.  |
-| ExistingStorageNameValid	| Indicates if `name` represents the name of an existing Azure Storage account.  |
-| StorageKeyValid			| Indicates if `key` is a valid key to connect to the existing Azure Storage account. |
+| `NewStorageNameValid`		| Indicates if `name` is a valid value for a new Azure Storage account.  |
+| `ExistingStorageNameValid`	| Indicates if `name` represents the name of an existing Azure Storage account.  |
+| `StorageKeyValid`			| Indicates if `key` is a valid key to connect to the existing Azure Storage account. |
 
 ### The Update API ###
 
@@ -120,61 +120,61 @@ The Update API supports the following operations:
 
 The `AvailableUpgrade` payload is of the following JSON format:
 
-````JSON
+```js
 
-	{
-		AvailableUpdate: boolean,
-		HighestSeverity: 'Optional' | 'Important' | 'Critical',
-		UpdateVersion: string
-	}
+{
+	AvailableUpdate: boolean,
+	HighestSeverity: 'Optional' | 'Important' | 'Critical',
+	UpdateVersion: string
+}
 
-````
+```
 
 where:
 
 | Attribute Name	| Description	|
 | ----------------- | ------------- |
-| AvailableUpdate	| Indicates if a software update is available for the Dash service.  |
-| HighestSeverity	| The highest severity level of all available updates for the Dash service.  |
-| UpdateVersion		| The highest version number available to update the Dash service. |
+| `AvailableUpdate`	| Indicates if a software update is available for the Dash service.  |
+| `HighestSeverity`	| The highest severity level of all available updates for the Dash service.  |
+| `UpdateVersion`		| The highest version number available to update the Dash service. |
 
 The `UpgradePackages` payload is of the following JSON format:
 
-````JSON
+```js
 
-	{
-		CurrentVersion: string,
-		AvailableUpdates: [ AvailableUpgrade, ... ]
-	}
+{
+	CurrentVersion: string,
+	AvailableUpdates: [ AvailableUpgrade, ... ]
+}
 
-````
+```
 
 where:
 
 | Attribute Name	| Description	|
 | ----------------- | ------------- |
-| CurrentVersion	| The version string of the currently running software on the Dash service.  |
-| AvailableUpdates	| An array of updates available to be applied to the Dash service |
+| `CurrentVersion`	| The version string of the currently running software on the Dash service.  |
+| `AvailableUpdates`	| An array of updates available to be applied to the Dash service |
 
 The `OperationResult` payload is of the following JSON format:
 
-````JSON
+```js
 
-	{
-		OperationId: string,
-		ErrorCode: string,
-		ErrorMessage: string,
-	}
+{
+	OperationId: string,
+	ErrorCode: string,
+	ErrorMessage: string,
+}
 
-````
+```
 
 where:
 
 | Attribute Name	| Description	|
 | ----------------- | ------------- |
-| OperationId		| The identifier for the asynchronous operation. This value may be specified in calls to the `/api/operations/index/OperationId` API. |
-| ErrorCode			| If the operation has failed, this is the code returned by the Azure service fabric describing the failure. |
-| ErrorMessage		| If the operation has failed, this is the description returned by the Azure service fabric for the failure. |
+| `OperationId`		| The identifier for the asynchronous operation. This value may be specified in calls to the `/api/operations/index/OperationId` API. |
+| `ErrorCode`			| If the operation has failed, this is the code returned by the Azure service fabric describing the failure. |
+| `ErrorMessage`		| If the operation has failed, this is the description returned by the Azure service fabric for the failure. |
 
 
 ### The Operation Status API ###
@@ -189,22 +189,22 @@ The Operation Status API supports the following operations:
 
 The `OperationState` payload is of the following JSON format:
 
-````JSON
+```js
 
-	{
-		Id: string,
-		Status: 'NotStarted' | 'InProgress' | 'Succeeded' | 'Failed',
-		Message: string
-	}
+{
+	Id: string,
+	Status: 'NotStarted' | 'InProgress' | 'Succeeded' | 'Failed',
+	Message: string
+}
 
-````
+```
 
 where:
 
 | Attribute Name	| Description	|
 | ----------------- | ------------- |
-| Id				| The identifier for this asynchronous operation. |
-| Status			| One of the listed enumeration of values indicating the state of the operation. |
-| Message			| Descriptive information for the state of the operation. If `Status == 'InProgress'` this attribute will describe the last operation attempted. If `Status == 'Failed'` this will be the reason for the failure. |
+| `Id`				| The identifier for this asynchronous operation. |
+| `Status`			| One of the listed enumeration of values indicating the state of the operation. |
+| `Message`			| Descriptive information for the state of the operation. If `Status == 'InProgress'` this attribute will describe the last operation attempted. If `Status == 'Failed'` this will be the reason for the failure. |
 
  
