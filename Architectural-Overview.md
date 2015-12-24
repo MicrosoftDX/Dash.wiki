@@ -31,11 +31,13 @@ Certain client libraries are unable or unwilling to automatically follow redirec
 
 ### Scenarios Best Suited For ###
 
-| Capability	| Scenario	|
-| ------------- | --------- |
-| Very high throughput | - (read & write) Exceed 20/30 Gbps limitation across large number of blobs (eg. MapReduce)
-- (read) Concentrated read throughput (> 60 MBps per blob) on small number of blobs (eg. HPC) |
-| Very large storage volume | Storage volume exceeding 500 TB |
-| Very high request rate	| Workloads requiring > 20,000 IOPS (eg. K/V stores – HBase, Spark) |
-| (WIP) Very large single blobs | Single blobs greater than 200 GB in size or 50,000 blocks (eg. Media files, Genomics …) |
+* Very high throughput 
+  * (read & write) Exceed 20/30 Gbps limitation across large number of blobs (eg. MapReduce)
+  * (read) Concentrated read throughput (> 60 MBps per blob) on small number of blobs (eg. HPC) 
+* Very large storage volume 
+  * Storage volume exceeding 500 TB 
+* Very high request rate	
+  * Workloads requiring > 20,000 IOPS (eg. K/V stores – HBase, Spark) 
+* (WIP) Very large single blobs 
+  * Single blobs greater than 200 GB in size or 50,000 blocks (eg. Media files, Genomics …) 
 
