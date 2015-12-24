@@ -71,8 +71,8 @@ When you are able to access the Management Portal (http(s)://mydashstorage.cloud
 
 | Configuration Name  			| Configuration Value |
 | ----------------------------- | ------------------- |
-| **Account Name**				| The name of the virtual account. This must be specified when signing requests as per the Azure Storage protocol |
-| **Primary Key**				| The storage key used to sign requests as per the Azure Storage protocol |
-| **Namespace Account**			| Details of the Azure Storage account used as the namespace account |
-| **Storage Account**			| At least 1 (preferably more) Azure Storage account to be used as data accounts containing the sharded blobs | 
+| `Account Name`				| The name of the virtual account. This must be specified when signing requests as per the Azure Storage protocol |
+| `Primary Key`				| The storage key used to sign requests as per the Azure Storage protocol |
+| `Namespace Account`			| Details of the Azure Storage account used as the namespace account |
+| `Storage Account`			| At least 1 (preferably more) Azure Storage account to be used as data accounts containing the sharded blobs | 
  
