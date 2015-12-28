@@ -2,7 +2,7 @@
 
 ## Overview
 
-DASH provides scalability to very large solutions using *Azure Storage* where the scale of the solution exceeds the limits of a single storage account (by capacity, throughput or IOPS). While the approach of aggregating the limits of multiple storage accounts to provide greater scalability is a relatively common pattern, the ability of Dash to perform this in a completely transparent manner, while maintaining maximal network and compute efficiency is a considerable improvement over existing practices.
+DASH provides scalability to very large solutions using [Azure Storage](https://azure.microsoft.com/en-us/services/storage/) where the scale of the solution exceeds the limits of a single storage account (by capacity, throughput or IOPS). While the approach of aggregating the limits of multiple storage accounts to provide greater scalability is a relatively common pattern, the ability of Dash to perform this in a completely transparent manner, while maintaining maximal network and compute efficiency is a considerable improvement over existing practices.
 
 An architectural overview of Dash is provided here: [Architectural Overview](Architectural Overview).
 
@@ -30,5 +30,31 @@ Once a Dash service has been deployed it may be managed using various approaches
 1. Use the built-in [Management Portal](./Dash-Management-Portal) that provides a web application to manage and monitor the service.
 2. Write your own application or tooling and call the [Management API](./Dash-Management-API) REST interface.
 3. Use the [Azure Management Portal](https://portal.azure.com) to directly manipulate the configuration for the Dash service.
+
+## How Do I Use It From My Application?
+
+From the application's perspective, DASH looks exactly like a standard Azure Blob Storage endpoint. The same REST API is supported so applications directly using the REST API or any of the storage libraries will work unmodified.
+
+The only thing that needs to change is the connection string:
+
+* The standard connection string supports the specification of 'custom domain names' as described [here](https://azure.microsoft.com/en-us/documentation/articles/storage-configure-connection-string/#creating-a-connection-string-to-an-explicit-storage-endpoint)
+* Specify the DNS name for your DASH endpoint in the `BlobEndpoint` attribute (eg. `BlobEndpoint=http://mydashservice.cloudapp.net;`
+* Include the account name/key OR shared access signature as normal
+* A complete example of a DASH connection string is:
+
+`AccountName=dashaccount;AccountKey=myBase64EncodedAccountKey;BlobEndpoint=http://mydashservice.cloudapp.net`
+    
+## Library Support for the Automatic Following of Redirections
+
+A number of the standard Azure Storage libraries for certain languages do not automatically follow HTTP redirections. While DASH will support communication with clients utilizing these libraries, it will do so in 'Passthrough Proxy' mode which is not anywhere near to redirection mode for efficiency. 
+
+To address this issue, we have versions of the standard libraries available for the following languages which have been modified to automatically support following of redirections (new language support will be added in an as-demanded order):
+
+* .NET - The .NET library [https://github.com/Azure/azure-storage-net/](https://github.com/Azure/azure-storage-net/) does support automatic following of HTTP redirections. We have modified this library to support the `Expect: 100-Continue` header which means that payload is NOT send to the DASH server for PUT requests.
+* Java - Various JREs have inconsistent support for automatic following of HTTP redirects and so the Java library for Azure Storage [https://github.com/Azure/azure-storage-java](https://github.com/Azure/azure-storage-java) explicitly prevents it. Additionally, support for the `Expect: 100-Continue` request header was only added in Java 8. We have modified the standard library to support both of these features and work in the most efficient manner with DASH.
+* Python (Coming Soon) - The Python library for Azure Storage [https://github.com/Azure/azure-sdk-for-python](https://github.com/Azure/azure-sdk-for-python) exhibits similar behavior to the Java library and will be modified to work with DASH in full redirection mode.
+
+These modified libraries are available as pre-built binaries from our [package downloader](./Download-Site-Package-Description) with the base URI [https://www.dash-update.net/Client/Latest](https://www.dash-update.net/Client/Latest)
+ 
 
 
