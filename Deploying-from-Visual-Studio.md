@@ -13,7 +13,7 @@ The following prerequisites are required in order to successfully build and depl
 3. Click the 'Connect' button
 4. In the 'Local Git Repositories' section, click the 'Clone' link: ![](./vs-clone-repo-step1.png)
 5. Specify the GitHub clone URI: **https://github.com/MicrosoftDX/Dash.git** as well as a new or empty local directory to clone the repository to: ![](./vs-clone-repo-step2.png)
-6. Once the Dash repository has been fully cloned, double-click the 'Dash' link. Then, double-click the 'DataAtScaleHub.sln' link to open the project in Visual Studio
+6. Once the Dash repository has been fully cloned, double-click the 'Dash' link. Then, double-click the 'DataAtScaleHub.sln' link to open the solution in Visual Studio
 7. Ensure that all projects in the solution open successfully (missing or incorrectly installed prerequisites for Azure SDK 2.4 or Typescript 1.7 are common reasons why the projects do not open successfully. 
 
 ### Create Namespace and Data Storage Accounts ###
@@ -34,7 +34,9 @@ Note that this section is optional prior to deployment. The [Dash Management Por
 ### Configuring and Deploying DASH ###
 
 1. Ensure that the entire solution builds correctly by selecting Build -> Build Solution from the VS menu. Address any of the reported build errors - normally due to missing or incorrectly installed prerequisites
-2. Select the Azure Cloud Service project that you wish to deploy. There are 2 choices; only a HTTP endpoint, or HTTP + HTTPS endpoints. These equate to projects **DashServer.Azure** or **DashServer.Azure.Https** respectively
+2. Select the Azure Cloud Service project that you wish to deploy. There are 2 options: 
+  * Only a HTTP endpoint - associated project is **DashServer.Azure** 
+  * HTTP + HTTPS endpoints - associated project is **DashServer.Azure.Https**
 3. Double-click the 'DashServer' role to open the Azure Cloud Service Properties window
 4. Select the 'Configuration' section:
   * Enter the desired number of virtual machine instances to be deployed. A rough guide is that each instance can support ~2500 requests/second. It is strongly recommended to deploy at least 2 instances for reliability.
@@ -42,16 +44,16 @@ Note that this section is optional prior to deployment. The [Dash Management Por
   * Paste the Azure Storage connection string to be used for diagnostic information (IIS Logs, Trace Logs, Performance Counters, etc.) into the text field under 'Enable Diagnostics'
 5. Select the 'Settings' section:
   * The `Tenant`, `ClientId` and `AppKey` setting values are required for securing the Management API authentication as described in [Configure Authentication for Management API](./Configure-Authentication-for-Management-API) 
-  * The remaining settings are described in the `Configuration` data structure in [Dash Management API](./Dash-Management-API). This can include connection strings to Azure Storage accounts that were previously provisioned as per the above section, pasting the accumulated connection strings as appropriate
+  * The remaining settings are described in the `Configuration` data structure in [Dash Management API](./Dash-Management-API#the-configuration-api). This can include connection strings to Azure Storage accounts that were previously provisioned as per the above section, pasting the accumulated connection strings as appropriate
 6. (HTTPS Only) Select the 'Certificates' section:
-  * Click the ellipsis button in the 'TlsCertificate' row to open a dialog box to select the certificate that will be used to verify all SSL connections to the HTTPS endpoint. Note that this certificate must be issued by a trusted certificate authority for a custom domain that you own. You will also need a DNS CNAME entry to map the custom domain name to the standard Azure Cloud Service DNS name (eg. mydashservice_.cloudapp.net_): ![](./vs-cloud-service-tlscertificate.png)
+  * Click the ellipsis button in the 'TlsCertificate' row to open a dialog box to select the certificate that will be used to verify all SSL connections to the HTTPS endpoint. Note that this certificate must be issued by a trusted certificate authority for a custom domain that you own. You will also need a DNS CNAME entry to map the custom domain name to the standard Azure Cloud Service DNS name (eg. mydashservice*.cloudapp.net*): ![](./vs-cloud-service-tlscertificate.png)
   * Once the desired certificate has been selected, its SHA-1 thumbprint will be displayed in the properties window
 6. (HTTPS Only) Use a web browser to navigate to the **Old** Azure Management Portal [https://manage.windowsazure.com](https://manage.windowsazure.com). Create a new Cloud Service for Dash with no associated deployment. Upload the SSL certificate that you have obtained from a trusted Certificate Authority (in pfx format). Note that it is important that the uploaded certificate is the same one selected above in the Dash configuration. Any mismatch will result in a failure to deploy. ![](./azure-portal-upload-ssl-certificate.png)
 7. Right-click the cloud service project in the **Solution Explorer** window. Select 'Publish...' from the context menu.
 8. Sign in and select the subscription you wish to deploy Dash into. Click the 'Next' button.
-9. Either select the existing Cloud Service or select the option to create a new Cloud Service: ![](./vs-cloud-service-create.png)
+9. Either select an existing Cloud Service or select the option to create a new Cloud Service: ![](./vs-cloud-service-create.png)
 10. Select the following settings and click the 'Next' button:
-  * Environment: Production
-  * Build Configuration: Release
-  * Service Configuration: Publish (PublishHttps for HTTPS endpoint service)
-11. Click the 'Publish' button. Visual Studio will build the specified configuration and then deploy the built package to Azure. Once the deployment is completed, the Dash service will be available for application to send Azure Storage requests to. Additionally, the [Management Portal](./Dash-Management-Portal) will be available on port **8080**.
+  * Environment: **Production**
+  * Build Configuration: **Release**
+  * Service Configuration: **Publish** (**PublishHttps** for HTTPS endpoint service)
+11. Click the 'Publish' button. Visual Studio will build the specified configuration and then deploy the built package to Azure. Once the deployment is completed, the Dash service will be available for any client application to send Azure Storage requests to. Additionally, the [Management Portal](./Dash-Management-Portal) will be available on port **8080**.
