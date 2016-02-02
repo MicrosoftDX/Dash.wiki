@@ -53,8 +53,38 @@ To address this issue, we have versions of the standard libraries available for 
 * .NET - The .NET library [https://github.com/Azure/azure-storage-net/](https://github.com/Azure/azure-storage-net/) does support automatic following of HTTP redirections. We have modified this library to support the `Expect: 100-Continue` header which means that payload is NOT send to the DASH server for PUT requests.
 * Java - Various JREs have inconsistent support for automatic following of HTTP redirects and so the Java library for Azure Storage [https://github.com/Azure/azure-storage-java](https://github.com/Azure/azure-storage-java) explicitly prevents it. Additionally, support for the `Expect: 100-Continue` request header was only added in Java 8. We have modified the standard library to support both of these features and work in the most efficient manner with DASH.
 * Python (Coming Soon) - The Python library for Azure Storage [https://github.com/Azure/azure-sdk-for-python](https://github.com/Azure/azure-sdk-for-python) exhibits similar behavior to the Java library and will be modified to work with DASH in full redirection mode.
+* Node.js (Coming Soon) - The Node.js library for Azure Storage [https://github.com/Azure/azure-storage-node](https://github.com/Azure/azure-storage-node) will be modified to fully support detection of DASH server, automatic following of redirections and `Expect:100-Continue` behavior.
 
 These modified libraries are available as pre-built binaries from our [package downloader](./Download-Site-Package-Description) with the base URI [https://www.dash-update.net/Client/Latest](https://www.dash-update.net/Client/Latest)
  
+## Requirements for Storage Clients Making Direct REST Calls
 
+The following requirements must be met by clients making REST calls (ie. NOT using one of the standard Azure Storage SDKs) directly to the DASH endpoint:
+
+1. Augment the request's `User-Agent` header value to include 'DASH' as either part of the browser information or extensions component. The User Agent string is used to determine if the client can automatically support following HTTP redirections. Eg. A user agent string 'Azure-Storage/2.2.0+(JavaJRE+1.7.0_79;+Linux+3.13.0-63-generic+**dash**)' will cause DASH to use redirection mode.
+2. For `PUT` requests with a body payload, include the request header `Expect:100-Continue` to prevent that payload being sent to the DASH server. If the DASH server receives a request with body payload, it will automatically use proxy mode for that request to the appropriate storage account, regardless of the `User-Agent` string.
+3. A client can query a storage endpoint to determine if it is a DASH endpoint. This is useful for determining if to turn on or off the `Expect:100-Continue` request header. To determine if DASH is the endpoint send an `OPTIONS` request. If the response includes a header; `x-ms-dash-client` then the endpoint is DASH.
+
+An additional security measure may be performed by REST clients. When DASH sends a HTTP redirection (302) response, in addition to the standard `Location` header it also includes a response header which may be used to verify that the response originated from a DASH server with access to the expected **Account Key** value. This measure is used to mitigate 'Man In The Middle' attacks where a malicious interloper could potentially redirect a client to an unexpected location to steal the application's data. This mitigation is normally only required when not communicating using a trusted SSL/TLS tunnel.
+
+To verify the redirection location a client must use the signature included in the `x-ms-redirect-signature` response header. The value of this header is as follows:
+
+	[SharedKey|SharedKeyLite] <AccountName>:<Signature>
+
+where:
+
+  `AccountName` is the name of the storage account - this should match the expected account name.
+
+  `Signature` is the base64-encoded SHA-256 HMAC of a canonicalized resource string (see below) using the AccountKey used to sign the original request. For details on how to construct a canonicalized resource string, see this article: [https://msdn.microsoft.com/en-us/library/azure/dd179428.aspx](https://msdn.microsoft.com/en-us/library/azure/dd179428.aspx).
+
+The canonicalized resource string is composed of the following attributes in this format:
+
+	StringToSign = 	VERB + "\n" +
+				   	Date + "\n" + 
+					Location + "\n" + 
+					CanonicalizedResponseHeaders
+
+The `CanonicalizedResponseHeaders` is constructed as described in the 'Constructing the Canonicalized Headers String' section in the article above.
+
+The base64-encoded HMAC may be compared to the `Signature` value to determine if the response was issued by a server that knows the secret Account Key. It also validates that the response has not been altered in any significant manner.
 
